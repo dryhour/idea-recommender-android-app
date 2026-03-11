@@ -15,6 +15,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.example.a1.databinding.ActivityLoginBinding
 import com.example.a1.databinding.ActivityMainBinding
 import com.example.a1.ui.theme._1Theme
@@ -24,8 +26,14 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_main)
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
 
         val navigateButton = findViewById<Button>(R.id.loginButton)
         navigateButton.setOnClickListener {
@@ -59,6 +67,10 @@ class MainActivity : ComponentActivity() {
             }
             R.id.menu_content_upload -> {
                 startActivity(Intent(this, UploadActivity::class.java))
+                true
+            }
+            R.id.menu_content_main -> {
+                startActivity(Intent(this, MainActivity::class.java))
                 true
             }
             else -> super.onOptionsItemSelected(item)

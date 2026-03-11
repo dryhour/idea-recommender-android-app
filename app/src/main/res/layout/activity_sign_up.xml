@@ -3,50 +3,81 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:id="@+id/signup"
+    android:padding="24dp"
+    android:background="#0A0A0F">
+
+    <!-- Accent line -->
+    <View
+        android:layout_width="64dp"
+        android:layout_height="4dp"
+        android:background="#1E90FF"
+        android:layout_marginTop="32dp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Sign Up"
+        android:text="SIGN UP"
         android:textSize="28sp"
         android:textStyle="bold"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="32dp"/>
+        android:textColor="#FFFFFF"
+        android:letterSpacing="0.1"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="4dp" />
+
+    <!-- Subtitle accent -->
+    <View
+        android:layout_width="32dp"
+        android:layout_height="2dp"
+        android:background="#1E90FF"
+        android:layout_marginBottom="32dp" />
 
     <EditText
         android:id="@+id/usernameInput"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="52dp"
         android:hint="Username"
         android:inputType="textPersonName"
-        android:layout_marginBottom="16dp"/>
+        android:textColor="#FFFFFF"
+        android:background="#141420"
+        android:padding="14dp"
+        android:layout_marginBottom="16dp" />
 
     <EditText
         android:id="@+id/passwordInput"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="52dp"
         android:hint="Password"
         android:inputType="textPassword"
-        android:layout_marginBottom="24dp"/>
+        android:textColor="#FFFFFF"
+        android:background="#141420"
+        android:padding="14dp"
+        android:layout_marginBottom="24dp" />
 
     <Button
         android:id="@+id/continueButton"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Continue"/>
+        android:layout_height="52dp"
+        android:text="CONTINUE"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:letterSpacing="0.1"
+        android:backgroundTint="#1E90FF" />
 
-    <!-- Spacer to push login button to the bottom -->
+    <!-- Spacer -->
     <View
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"/>
+        android:layout_weight="1" />
 
     <Button
         android:id="@+id/loginButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Already have an account? Log in"
-        android:layout_gravity="center_horizontal"/>
+        android:textColor="#1E90FF"
+        android:textSize="13sp"
+        android:backgroundTint="#0A0A0F"
+        android:layout_gravity="center_horizontal" />
 
 </LinearLayout>

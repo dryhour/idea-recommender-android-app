@@ -6,4 +6,7 @@
     <item
         android:id="@+id/menu_content_upload"
         android:title="Upload" />
+    <item
+        android:id="@+id/menu_content_main"
+        android:title="Home Page" />
 </menu>

@@ -3,46 +3,135 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp"
-    android:fitsSystemWindows="true">
+    android:id="@+id/upload"
+    android:fitsSystemWindows="true"
+    android:background="#0A0A0F">
 
-    <!-- Page Title -->
-    <TextView
-        android:id="@+id/titleTextView"
+    <!-- Top Nav Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:background="#0A0A0F">
+
+        <TextView
+            android:id="@+id/titleTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="POSTS"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:letterSpacing="0.1"
+            android:gravity="center" />
+
+    </LinearLayout>
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#1A1A2E" />
+
+    <!-- Compose row: avatar + input -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Upload Content"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:gravity="center" />
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="8dp">
 
-    <!-- Post Input -->
-    <EditText
-        android:id="@+id/postEditText"
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="#1A1A2E"
+            android:scaleType="centerCrop"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="12dp" />
+
+        <EditText
+            android:id="@+id/postEditText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="What's happening?"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:background="@null"
+            android:padding="4dp"
+            android:inputType="textMultiLine"
+            android:minLines="2" />
+
+    </LinearLayout>
+
+    <!-- Divider -->
+    <View
         android:layout_width="match_parent"
-        android:layout_height="100dp"
-        android:hint="Write your post here..."
-        android:gravity="top|start"
-        android:background="@android:drawable/edit_text"
-        android:padding="12dp"
-        android:inputType="textMultiLine"
-        android:layout_marginTop="16dp" />
+        android:layout_height="1dp"
+        android:background="#1A1A2E" />
 
-    <!-- Submit Button -->
-    <Button
-        android:id="@+id/submitButton"
+    <!-- Post + Filter row -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Post"
-        android:layout_marginTop="12dp" />
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp">
 
-    <!-- Scrollable Posts Area -->
+        <Button
+            android:id="@+id/filterFavoritesButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="♡  Liked"
+            android:textColor="#1E90FF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:backgroundTint="#141420"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/submitButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="Post"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:backgroundTint="#1E90FF"
+            android:paddingStart="28dp"
+            android:paddingEnd="28dp" />
+
+    </LinearLayout>
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#1A1A2E" />
+
+    <!-- Scrollable Posts Feed -->
     <ScrollView
         android:id="@+id/postsScrollView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="16dp">
+        android:background="#0A0A0F"
+        android:contentDescription="Posts feed">
 
         <LinearLayout
             android:id="@+id/postsContainer"

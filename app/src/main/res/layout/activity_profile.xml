@@ -3,22 +3,34 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    android:id="@+id/profile"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="24dp"
+    android:background="#0A0A0F"
     tools:context=".ProfileActivity">
+
+    <!-- Accent line -->
+    <View
+        android:id="@+id/accentLine"
+        android:layout_width="64dp"
+        android:layout_height="4dp"
+        android:background="#1E90FF"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <!-- Profile Picture -->
     <ImageView
         android:id="@+id/profileImage"
-        android:layout_width="120dp"
-        android:layout_height="120dp"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
         android:contentDescription="Profile Picture"
         android:src="@android:drawable/ic_menu_camera"
-        android:background="@android:color/darker_gray"
+        android:background="#141420"
         android:scaleType="centerCrop"
-        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/accentLine"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
@@ -26,57 +38,59 @@
     <EditText
         android:id="@+id/fullNameInput"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="52dp"
         android:hint="Full Name"
         android:inputType="textPersonName"
+        android:textColor="#FFFFFF"
+        android:background="#141420"
+        android:padding="14dp"
+        android:layout_marginTop="24dp"
         app:layout_constraintTop_toBottomOf="@id/profileImage"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="24dp" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Username -->
     <EditText
         android:id="@+id/usernameInput"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="52dp"
         android:hint="Username"
         android:inputType="text"
+        android:textColor="#FFFFFF"
+        android:background="#141420"
+        android:padding="14dp"
+        android:layout_marginTop="16dp"
         app:layout_constraintTop_toBottomOf="@id/fullNameInput"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Email -->
     <EditText
         android:id="@+id/emailInput"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="52dp"
         android:hint="Email"
         android:inputType="textEmailAddress"
+        android:textColor="#FFFFFF"
+        android:background="#141420"
+        android:padding="14dp"
+        android:layout_marginTop="16dp"
         app:layout_constraintTop_toBottomOf="@id/usernameInput"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <Button
         android:id="@+id/saveButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:text="Save"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:text="SAVE"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:letterSpacing="0.1"
+        android:backgroundTint="#1E90FF"
+        android:layout_marginTop="24dp"
         app:layout_constraintTop_toBottomOf="@id/emailInput"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp" />
-
-    <Button
-        android:id="@+id/backButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:text="Back"
-        tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteX="373dp"
-        tools:layout_editor_absoluteY="646dp" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

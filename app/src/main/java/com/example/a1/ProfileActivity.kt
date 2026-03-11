@@ -1,6 +1,9 @@
 package com.example.a1
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
@@ -20,6 +23,10 @@ class ProfileActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_profile)
+
+        findViewById<EditText>(R.id.fullNameInput).setHintTextColor(android.graphics.Color.parseColor("#8899AA"))
+        findViewById<EditText>(R.id.usernameInput).setHintTextColor(android.graphics.Color.parseColor("#8899AA"))
+        findViewById<EditText>(R.id.emailInput).setHintTextColor(android.graphics.Color.parseColor("#8899AA"))
 
         firebaseAuth = FirebaseAuth.getInstance()
 
@@ -55,6 +62,29 @@ class ProfileActivity : AppCompatActivity() {
                 .addOnSuccessListener {
                     Toast.makeText(baseContext, "Profile updated successfully.", Toast.LENGTH_SHORT).show()
                 }
+        }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.menu, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.menu_profile -> {
+                startActivity(Intent(this, ProfileActivity::class.java))
+                true
+            }
+            R.id.menu_content_upload -> {
+                startActivity(Intent(this, UploadActivity::class.java))
+                true
+            }
+            R.id.menu_content_main -> {
+                startActivity(Intent(this, MainActivity::class.java))
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
         }
     }
 }

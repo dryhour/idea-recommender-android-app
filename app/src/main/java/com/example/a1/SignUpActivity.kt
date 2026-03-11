@@ -3,6 +3,7 @@ package com.example.a1
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.EditText
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -37,6 +38,9 @@ class SignUpActivity : ComponentActivity() {
 
         binding = ActivitySignUpBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        findViewById<EditText>(R.id.usernameInput).setHintTextColor(android.graphics.Color.parseColor("#8899AA"))
+        findViewById<EditText>(R.id.passwordInput).setHintTextColor(android.graphics.Color.parseColor("#8899AA"))
 
         // Initialize Firebase Auth
         firebaseAuth = FirebaseAuth.getInstance()

@@ -3,6 +3,7 @@ package com.example.a1
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.EditText
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -29,6 +30,9 @@ class LoginActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        findViewById<EditText>(R.id.usernameInput).setHintTextColor(android.graphics.Color.parseColor("#8899AA"))
+        findViewById<EditText>(R.id.passwordInput).setHintTextColor(android.graphics.Color.parseColor("#8899AA"))
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
